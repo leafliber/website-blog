@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 const port = 4336;
 const baseURL = `http://127.0.0.1:${port}`;
+const testConfig = "tests/astro.config.mjs";
 
 export default defineConfig({
 	testDir: "src/components/features",
@@ -12,7 +13,7 @@ export default defineConfig({
 	retries: process.env.CI ? 1 : 0,
 	use: { baseURL, trace: "retain-on-failure", ...devices["Desktop Chrome"] },
 	webServer: {
-		command: `pnpm preview --host 127.0.0.1 --port ${port}`,
+		command: `pnpm astro build --config ${testConfig} && pnpm preview --config ${testConfig} --host 127.0.0.1 --port ${port}`,
 		url: baseURL,
 		reuseExistingServer: !process.env.CI,
 		timeout: 120000,

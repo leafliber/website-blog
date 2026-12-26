@@ -1,0 +1,11 @@
+---
+import Markdown from "@/components/common/Markdown.astro";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import { Content } from "./code-groups.md";
+---
+
+<MainGridLayout title="Code groups">
+	<Markdown class="card-base p-6">
+		<Content />
+	</Markdown>
+</MainGridLayout>

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const article = "/posts/code-examples/";
+const article = "/test/code-groups/";
 
 test("compact tabs maintain one keyboard stop and hide only inactive panels", async ({
 	page,
@@ -105,15 +105,15 @@ test("sync and local persistence survive reload and Swup navigation", async ({
 	await page.locator("#code-group-navigation").click();
 	await expect(page).toHaveURL(/\/about\/$/);
 	await expect(page.locator("#code-group-navigation")).toHaveCount(0);
-	await page.evaluate(() => {
+	await page.evaluate((path) => {
 		const link = document.createElement("a");
-		link.href = "/posts/code-examples/";
+		link.href = path;
 		link.id = "code-group-return";
 		link.textContent = "Code examples";
 		document.querySelector("main")?.append(link);
-	});
+	}, article);
 	await page.locator("#code-group-return").click();
-	await expect(page).toHaveURL(/\/posts\/code-examples\/$/);
+	await expect(page).toHaveURL(article);
 	expect(
 		await page.evaluate(() => Reflect.get(window, "__codeGroupNavigation")),
 	).toBe(true);

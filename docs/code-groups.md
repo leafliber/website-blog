@@ -1,6 +1,6 @@
 # Code groups
 
-Firefly uses `rehype-code-group` for Markdown code tabs, with Expressive Code for highlighting, code titles, line numbers, diffs, folding and copy buttons. The live examples are in `src/content/posts/code-examples.md`.
+Firefly uses `rehype-code-group` for Markdown code tabs, with Expressive Code for highlighting, code titles, line numbers, diffs, folding and copy buttons. The browser tests render [a Markdown fixture](../tests/fixtures/code-groups.md) outside the blog's content collections.
 
 ## Integration
 
@@ -59,7 +59,7 @@ pnpm exec playwright install chromium
 pnpm test:code-groups
 ```
 
-The browser suite serves the production build through `astro preview` on port 4336. It verifies the existing compact examples, rich text and code in one tab, fence labels and emoji, generated package-manager commands, keyboard focus, Swup navigation, sync, persistence, narrow layouts, themes, RTL, no-JavaScript output and print. Node 22's build job runs these tests in CI.
+The browser suite builds the site in `.astro/code-groups/` with a test-only route at `/test/code-groups/` and serves it through `astro preview` on port 4336. It verifies compact groups, rich text and code in one tab, fence labels and emoji, generated package-manager commands, keyboard focus, Swup navigation, sync, persistence, narrow layouts, themes, RTL, no-JavaScript output and print. Node 22's build job runs these tests in CI.
 
 ## Screenshots
 
