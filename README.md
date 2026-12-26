@@ -1,6 +1,6 @@
 # Leafiber
 
-这个仓库使用 Firefly 6.17.0 和 Astro 构建，默认发布到 `https://leafliber.github.io/website-blog/`。模板取自 [CuteLeaf/Firefly 的 5de25c4 版本](https://github.com/CuteLeaf/Firefly/tree/5de25c40cf3778451107dd2508e869536dac27ad)，保留了主题的 [MIT 许可证](LICENSE)。
+[Leafiber](https://blog.leafiber.me/) 使用 Firefly 6.17.0 和 Astro 构建，由 Cloudflare Workers 托管静态文件。模板取自 [CuteLeaf/Firefly 的 5de25c4 版本](https://github.com/CuteLeaf/Firefly/tree/5de25c40cf3778451107dd2508e869536dac27ad)，保留了主题的 [MIT 许可证](LICENSE)。
 
 ## 本地写作
 
@@ -16,8 +16,8 @@
 ### 从写作台发布
 
 - 「本地转正稿」把 `draft` 改为 `false`，下次正式构建会收录文章。转回草稿或移到回收站也只影响本机。草稿标记只控制文章是否展示，提交到公开仓库的源码和配图仍可能被访问。
-- 首次上线请先按下文的 GitHub Pages 步骤推送站点本身，确保本地 `main` 与 `origin/main` 同步。先检查要提交的文件，避免把私人草稿和不需要的附件一并推送。
-- 后续点击「发布」，核对目标和文件列表后确认「发布到 GitHub」。写作台使用本机 Git 身份与凭据，仅提交当前文章和它引用的本地配图并推送到 `origin/main`。其他站点配置或文章删除需要单独提交。推送成功后在 GitHub Actions 查看部署结果。
+- 确保本地 `main` 与 `origin/main` 同步。点击「发布」，核对目标和文件列表后确认「发布到 GitHub」。写作台使用本机 Git 身份与凭据，仅提交当前文章和它引用的本地配图并推送到 `origin/main`。其他站点配置或文章删除需要单独提交。
+- 推送后可在 [GitHub Actions](https://github.com/leafliber/website-blog/actions/workflows/deploy.yml) 查看构建结果。未配置自动部署时，按下方步骤在本地运行 `pnpm run deploy` 更新线上博客。
 
 写作台代码位于 [studio](studio/)，不会进入静态站点。运行 `pnpm test:studio` 可在临时目录和本地 Git 仓库中测试读写与发布。
 
@@ -51,19 +51,19 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-要在本机检查与 GitHub Pages 相同的产物和搜索索引，可按以下方式构建，再打开 `http://localhost:4321/website-blog/`。
+要在本机检查正式站点的页面和搜索索引，按以下方式构建并打开预览命令输出的地址。
 
 ```sh
-PAGES_BASE_PATH=/website-blog pnpm build
-PAGES_BASE_PATH=/website-blog pnpm preview
+pnpm build
+pnpm preview
 ```
 
-## 发布到 GitHub Pages
+## 发布到 Cloudflare Workers
 
-1. 在仓库的 [Settings → Pages](https://github.com/leafliber/website-blog/settings/pages) 中，把 **Build and deployment → Source** 设为 **GitHub Actions**。
-2. 将准备发布的内容提交并推送到 `main`。如果空仓库需要先有一次推送才能选择发布源，选好后到 **Actions → Deploy to GitHub Pages → Run workflow**，选择 `main` 手动运行一次。
-3. 在 [部署记录](https://github.com/leafliber/website-blog/actions/workflows/deploy.yml) 查看结果。工作流把 `dist/` 发布到 Pages，部署成功后用任务给出的地址访问。以后推送到 `main` 会自动更新。
+Worker 名为 `leafiber-blog`。[wrangler.jsonc](wrangler.jsonc) 将 `dist/` 作为静态资源目录，绑定 `blog.leafiber.me`，关闭 `workers.dev` 和版本预览地址。自定义域名应与 [siteConfig.ts](src/config/siteConfig.ts) 的 `site_url` 一致。
 
-绑定自定义域名时，在 Pages 设置中配置域名和 DNS，并把 `siteConfig.site_url` 改为带协议的域名。工作流会从 Pages 读取站点子路径。
+**本机部署** 先运行 `pnpm exec wrangler whoami` 确认账号，尚未登录时运行 `pnpm exec wrangler login`。核对 `git status` 后再执行 `pnpm run deploy`。该命令会重新构建并上传本机的完整站点，包含未提交的正稿和 `public/` 中的文件。只检查配置时可在构建后运行 `pnpm exec wrangler deploy --dry-run`。
+
+**自动部署（可选）** 推送到 `main` 时，[部署工作流](.github/workflows/deploy.yml) 会构建并检查静态资源。要启用自动上线，在仓库的 Settings → Secrets and variables → Actions 下先添加专用密钥 `CLOUDFLARE_API_TOKEN`，再添加变量 `CLOUDFLARE_ACCOUNT_ID`。移除该变量后工作流只执行构建和检查。不要把本机登录凭据或部署密钥提交到仓库。
 
 更多主题选项见[配置索引](src/config/README.md)和 [Firefly 使用文档](https://docs-firefly.cuteleaf.cn/)。

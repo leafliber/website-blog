@@ -159,7 +159,7 @@ export async function publish(root, input) {
 	}
 	return {
 		post,
-		message: "已推送到 origin/main，可在 GitHub Actions 查看部署进度",
+		message: "已推送到 origin/main，可在 GitHub Actions 查看构建及部署状态",
 	};
 }
 

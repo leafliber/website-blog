@@ -1,5 +1,4 @@
 import { setMaxListeners } from "node:events";
-import cloudflare from "@astrojs/cloudflare";
 import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
@@ -61,20 +60,12 @@ if (process.env.NODE_ENV === "development") {
 	setMaxListeners(20);
 }
 
-const adapter = process.env.CF_WORKERS
-	? cloudflare({
-			prerenderEnvironment: "node",
-		})
-	: undefined;
-
-// Pages 提供仓库子路径，本地开发和独立域名默认使用根路径。
-const pagesBase = (process.env.PAGES_BASE_PATH || "").replace(/\/$/, "");
-
 // https://astro.build/config
 export default defineConfig({
 	site: siteConfig.site_url,
 
-	base: pagesBase || "/",
+	output: "static",
+	base: "/",
 	trailingSlash: "always",
 
 	// 字体配置 - 只加载实际使用的字体，跳过未引用的以加快构建
@@ -112,8 +103,6 @@ export default defineConfig({
 				return { ...f, provider };
 			});
 	})(),
-
-	adapter,
 
 	// 图像优化配置
 	image: {
@@ -242,8 +231,7 @@ export default defineConfig({
 		sitemap({
 			filter: (page) => {
 				// 根据页面开关配置过滤sitemap
-				const url = new URL(page);
-				const pathname = url.pathname.slice(pagesBase.length);
+				const { pathname } = new URL(page);
 				if (pathname.startsWith("/dynamic/") && !siteConfig.pages.dynamic) {
 					return false;
 				}
@@ -321,7 +309,7 @@ export default defineConfig({
 					rehypeImageReferrerPolicy,
 					{ domains: siteConfig.imageOptimization?.noReferrerDomains || [] },
 				],
-				[rehypeExternalLinks, { siteUrl: siteConfig.site_url, base: pagesBase }],
+				[rehypeExternalLinks, { siteUrl: siteConfig.site_url }],
 				[rehypeEmailProtection, { method: "base64" }], // 邮箱保护插件，支持 'base64' 或 'rot13'
 				[
 					rehypeComponents,

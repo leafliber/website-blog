@@ -1,8 +1,12 @@
 {
-	"name": "firefly",
-	"compatibility_date": "2025-01-01",
-	"compatibility_flags": ["nodejs_compat"],
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "leafiber-blog",
+	"compatibility_date": "2026-12-01",
+	"workers_dev": false,
+	"preview_urls": false,
+	"routes": [{ "pattern": "blog.leafiber.me", "custom_domain": true }],
 	"assets": {
-		"directory": "./dist"
+		"directory": "./dist",
+		"not_found_handling": "404-page"
 	}
 }

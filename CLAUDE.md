@@ -92,7 +92,6 @@ LQIP data is generated into `src/constants/lqips.json` and committed — regener
 
 ## Deployment
 
-- **Vercel** (default, `vercel.json`)
-- **Cloudflare Workers** (`wrangler.jsonc`, set `CF_WORKERS` env var)
-- Static output to `dist/`
+- **Cloudflare Workers Static Assets** serves `dist/` at `https://blog.leafiber.me/` via `wrangler.jsonc`. Run `pnpm run deploy` to build and publish with the local Wrangler session.
+- Keep the local writing studio and private drafts out of the public build.
 

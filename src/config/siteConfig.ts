@@ -50,7 +50,7 @@ export const siteConfig: SiteConfig = {
 	// 站点副标题
 	subtitle: "",
 
-	// 站点域名。Pages 的仓库子路径由部署工作流提供。
+	// 与 wrangler.jsonc 的自定义域名保持一致
 	site_url: "https://blog.leafiber.me",
 
 	// 站点描述
