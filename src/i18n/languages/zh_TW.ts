@@ -29,6 +29,7 @@ export const zh_TW: Translation = {
 	[Key.allSeries]: "全部系列",
 	[Key.recentPosts]: "最新文章",
 	[Key.postList]: "文章列表",
+	[Key.noPosts]: "暫無文章",
 	[Key.tableOfContents]: "文章目錄",
 	[Key.tocEmpty]: "目前頁面沒有目錄",
 	[Key.music]: "音樂",
@@ -315,7 +316,7 @@ export const zh_TW: Translation = {
 	// RSS頁面
 	[Key.rss]: "RSS 訂閱",
 	[Key.rssDescription]: "訂閱獲取最新更新",
-	[Key.rssSubtitle]: "通過 RSS 訂閱，第一時間獲取最新文章和動態",
+	[Key.rssSubtitle]: "通過 RSS 訂閱，第一時間獲取最新文章",
 	[Key.rssLink]: "RSS 鏈接",
 	[Key.rssCopyToReader]: "複製鏈接到你的 RSS 閱讀器",
 	[Key.rssCopyLink]: "複製鏈接",
@@ -334,7 +335,7 @@ export const zh_TW: Translation = {
 	// Atom 頁面
 	[Key.atom]: "Atom 訂閱",
 	[Key.atomDescription]: "訂閱獲取最新更新",
-	[Key.atomSubtitle]: "透過 Atom 訂閱，第一時間獲取最新文章和動態",
+	[Key.atomSubtitle]: "透過 Atom 訂閱，第一時間獲取最新文章",
 	[Key.atomLink]: "Atom 連結",
 	[Key.atomCopyToReader]: "複製連結到你的 Atom 閱讀器",
 	[Key.atomCopied]: "Atom 連結已複製到剪貼簿！",

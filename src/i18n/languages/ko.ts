@@ -29,6 +29,7 @@ export const ko: Translation = {
 	[Key.allSeries]: "모든 시리즈",
 	[Key.recentPosts]: "최근 게시글",
 	[Key.postList]: "게시글 목록",
+	[Key.noPosts]: "아직 게시글이 없습니다",
 	[Key.tableOfContents]: "목차",
 	[Key.tocEmpty]: "이 페이지에는 목차가 없습니다",
 	[Key.music]: "음악",

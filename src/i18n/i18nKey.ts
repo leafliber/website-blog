@@ -25,6 +25,7 @@ enum I18nKey {
 	allSeries = "allSeries",
 	recentPosts = "recentPosts",
 	postList = "postList",
+	noPosts = "noPosts",
 	tableOfContents = "tableOfContents",
 	tocEmpty = "tocEmpty",
 	music = "music",

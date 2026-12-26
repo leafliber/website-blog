@@ -2,6 +2,9 @@ import type { SiteConfig } from "@/types/siteConfig";
 import { resolvePageToggles } from "../utils/page-toggle-utils";
 import { resolveSiteLang } from "../utils/site-config-utils";
 
+// 站名同时用于导航栏、首页横幅和个人资料
+const SITE_NAME = "Leafiber";
+
 // 定义站点语言
 // 语言代码，例如：'zh_CN', 'zh_TW', 'en', 'ja', 'ru', 'ko', 'es'。
 const SITE_LANG = resolveSiteLang("zh_CN");
@@ -18,7 +21,7 @@ const pages = resolvePageToggles({
 	// ── 我的 (My) ──────────────────────────────────
 
 	// 动态页面开关
-	dynamic: true,
+	dynamic: false,
 	// 项目展示页开关
 	projects: true,
 	// 相册页面开关
@@ -42,24 +45,24 @@ const pages = resolvePageToggles({
 
 export const siteConfig: SiteConfig = {
 	// 站点标题
-	title: "leafliber 的博客",
+	title: SITE_NAME,
 
 	// 站点副标题
 	subtitle: "",
 
 	// 站点域名。Pages 的仓库子路径由部署工作流提供。
-	site_url: "https://leafliber.github.io",
+	site_url: "https://blog.leafiber.me",
 
 	// 站点描述
-	description: "leafliber 的个人博客。",
+	description: `${SITE_NAME} 的个人博客。`,
 
 	// 站点关键词
-	keywords: ["leafliber", "博客"],
+	keywords: [SITE_NAME, "博客"],
 
 	// 主题色
 	themeColor: {
 		// 主题色的默认色相，范围从 0 到 360。例如：红色：0，青色：200，蓝绿色：250，粉色：345
-		hue: 165,
+		hue: 255,
 		// 默认模式："light" 亮色，"dark" 暗色，"system" 跟随系统
 		defaultMode: "system",
 	},
@@ -77,17 +80,11 @@ export const siteConfig: SiteConfig = {
 		followTheme: false,
 	},
 
-	// Favicon 配置
-	// 如果启用了OpenGraph图片功能，数组中需要包含png格式的favicon图标
+	// 从 src/icons/leafiber.svg 导出。首张 PNG 同时用于 Apple 触控图标和 OpenGraph。
 	favicon: [
-		{
-			// 图标文件路径
-			src: "/favicon/firefly-32.png",
-			// 可选，指定主题 'light' | 'dark'
-			// theme: "light",
-			// 可选，图标大小
-			// sizes: "32x32",
-		},
+		{ src: "/favicon/leafiber-192.png", sizes: "192x192" },
+		{ src: "/favicon/leafiber-32.png", sizes: "32x32" },
+		{ src: "/favicon/leafiber-16.png", sizes: "16x16" },
 	],
 
 	// 导航栏配置
@@ -102,13 +99,11 @@ export const siteConfig: SiteConfig = {
 		// 例如: { type: "image", value: "assets/images/logo.png", valueDark: "assets/images/logo-dark.png", alt: "Logo" }
 		// 使用 Astro 图标库时不需要设置 valueDark，图标会自动跟随主题亮暗色切换
 		logo: {
-			type: "image",
-			value: "assets/images/logo/firefly-light.png",
-			valueDark: "assets/images/logo/firefly-dark.png",
-			alt: "🍀",
+			type: "icon",
+			value: "leafiber",
 		},
 		// 导航栏标题
-		title: "leafliber 的博客",
+		title: SITE_NAME,
 		// 全宽导航栏，导航栏是否占满屏幕宽度
 		widthFull: false,
 		// 导航菜单对齐方式，left：左对齐，center：居中

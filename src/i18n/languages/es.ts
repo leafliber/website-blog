@@ -29,6 +29,7 @@ export const es: Translation = {
 	[Key.allSeries]: "Todas las series",
 	[Key.recentPosts]: "Entradas recientes",
 	[Key.postList]: "Lista de entradas",
+	[Key.noPosts]: "Aún no hay entradas",
 	[Key.tableOfContents]: "Índice",
 	[Key.tocEmpty]: "Esta página no tiene índice",
 	[Key.music]: "Música",

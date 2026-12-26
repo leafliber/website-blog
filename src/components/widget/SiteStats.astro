@@ -108,7 +108,7 @@ const stats = [
 		dynamic: true,
 		id: "last-update",
 	},
-];
+].filter((stat) => stat.id !== "last-update" || lastPostDate !== null);
 ---
 
 <WidgetLayout name={i18n(I18nKey.siteStats)} showTitle={showTitle} id="site-stats" class={className} style={style}>

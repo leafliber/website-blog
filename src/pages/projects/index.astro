@@ -65,7 +65,7 @@ const statusFilters = PROJECT_STATUS_KEYS.map((key) => {
 				<span>{title}</span>
 			</div>
 		<!-- 搜索 + 状态筛选（标题面板内，整行；搜索与筛选分两行） -->
-		<project-filter style="grid-column: 1 / -1">
+		{projectMeta.length > 0 && <project-filter style="grid-column: 1 / -1">
 			<div class="relative mb-3">
 				<Icon
 					name="material-symbols:search"
@@ -96,7 +96,7 @@ const statusFilters = PROJECT_STATUS_KEYS.map((key) => {
 					</button>
 				))}
 			</div>
-		</project-filter>
+		</project-filter>}
 		</header>
 
 		<!-- 内容面板：项目卡片网格 -->

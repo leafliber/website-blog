@@ -93,6 +93,7 @@ const foldOnFilter = collapseAllButFirst;
     </div>
   </div>
 
+  {groups.length === 0 && <p class="py-8 text-center text-60">{i18n(I18nKey.noPosts)}</p>}
   {groups.map((group, groupIndex) => {
     const collapsed = collapseAllButFirst && groupIndex > 0;
     return (

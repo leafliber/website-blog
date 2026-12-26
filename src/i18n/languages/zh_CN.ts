@@ -29,6 +29,7 @@ export const zh_CN: Translation = {
 	[Key.allSeries]: "全部系列",
 	[Key.recentPosts]: "最新文章",
 	[Key.postList]: "文章列表",
+	[Key.noPosts]: "暂无文章",
 	[Key.tableOfContents]: "文章目录",
 	[Key.tocEmpty]: "当前页面没有目录",
 	[Key.music]: "音乐",
@@ -313,7 +314,7 @@ export const zh_CN: Translation = {
 	// RSS页面
 	[Key.rss]: "RSS 订阅",
 	[Key.rssDescription]: "订阅获取最新更新",
-	[Key.rssSubtitle]: "通过 RSS 订阅，第一时间获取最新文章和动态",
+	[Key.rssSubtitle]: "通过 RSS 订阅，第一时间获取最新文章",
 	[Key.rssLink]: "RSS 链接",
 	[Key.rssCopyToReader]: "复制链接到你的 RSS 阅读器",
 	[Key.rssCopyLink]: "复制链接",
@@ -332,7 +333,7 @@ export const zh_CN: Translation = {
 	// Atom 页面
 	[Key.atom]: "Atom 订阅",
 	[Key.atomDescription]: "订阅获取最新更新",
-	[Key.atomSubtitle]: "通过 Atom 订阅，第一时间获取最新文章和动态",
+	[Key.atomSubtitle]: "通过 Atom 订阅，第一时间获取最新文章",
 	[Key.atomLink]: "Atom 链接",
 	[Key.atomCopyToReader]: "复制链接到你的 Atom 阅读器",
 	[Key.atomCopied]: "Atom 链接已复制到剪贴板！",
