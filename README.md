@@ -66,6 +66,6 @@ Worker 名为 `leafiber-blog`。[wrangler.jsonc](wrangler.jsonc) 将 `dist/` 作
 
 **自动部署（可选）** 推送到 `main` 时，[部署工作流](.github/workflows/deploy.yml) 会构建并检查静态资源。要启用自动上线，在仓库的 Settings → Secrets and variables → Actions 下先添加专用密钥 `CLOUDFLARE_API_TOKEN`，再添加变量 `CLOUDFLARE_ACCOUNT_ID`。移除该变量后工作流只执行构建和检查。不要把本机登录凭据或部署密钥提交到仓库。
 
-**公网验证** 自动部署后，工作流会通过 HTTPS 检查首页、站点地图和写作台接口的隔离情况。使用本机部署时，可以在 GitHub Actions 手动运行此工作流来验证已上线的站点。
+**公网验证** 自动部署后，工作流会通过 HTTPS 检查首页、站点地图和写作台接口的隔离情况。使用本机部署时，可以在 GitHub Actions 手动运行此工作流来验证已上线的站点。若 Cloudflare 要求自动请求通过人机验证，工作流会给出警告并跳过内容检查，此时需在浏览器中核对。
 
 更多主题选项见[配置索引](src/config/README.md)和 [Firefly 使用文档](https://docs-firefly.cuteleaf.cn/)。

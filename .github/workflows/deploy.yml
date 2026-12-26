@@ -17,6 +17,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      SITE: https://blog.leafiber.me
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -58,15 +60,31 @@ jobs:
         if: vars.CLOUDFLARE_ACCOUNT_ID == ''
         run: echo 'Static build verified. Automatic deployment is disabled. Run `pnpm run deploy` locally to publish.' >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Check live site after deployment or on manual runs
+      - name: Fetch live pages after deployment or on manual runs
+        id: live
         if: steps.deploy.outcome == 'success' || github.event_name == 'workflow_dispatch'
-        env:
-          SITE: https://blog.leafiber.me
         run: |
-          checks=(--silent --show-error --retry 4 --retry-all-errors --retry-delay 5 --max-time 15)
-          curl "${checks[@]}" --fail "$SITE/" -o "$RUNNER_TEMP/home.html"
+          fetch_live_page() {
+            local path="$1" expected="$2" file="$RUNNER_TEMP/$3" status
+            status=$(curl -sS --retry 3 --retry-delay 5 --max-time 15 \
+              -A "Leafiber-Deployment-Check/1.0 (+https://github.com/$GITHUB_REPOSITORY)" \
+              -D "$file.headers" -o "$file" -w '%{http_code}' "$SITE$path")
+            echo "$path returned HTTP $status"
+            grep -iE '^(cf-ray|cf-mitigated|content-type):' "$file.headers" || true
+            if grep -qi '^cf-mitigated: challenge' "$file.headers"; then
+              echo "::warning::Cloudflare challenged the CI runner. Live checks are incomplete."
+              echo "Cloudflare challenged the request for $path. Verify the live site in a browser." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            test "$status" = "$expected"
+          }
+          fetch_live_page / 200 home.html
+          fetch_live_page /sitemap-index.xml 200 sitemap.xml
+          fetch_live_page /api/save 404 studio.html
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Verify live homepage and sitemap
+        if: steps.live.outputs.ready == 'true'
+        run: |
           grep -Fq "rel=\"canonical\" href=\"$SITE/\"" "$RUNNER_TEMP/home.html"
-          curl "${checks[@]}" --fail "$SITE/sitemap-index.xml" -o "$RUNNER_TEMP/sitemap.xml"
           grep -Fq "<loc>$SITE/" "$RUNNER_TEMP/sitemap.xml"
-          status=$(curl "${checks[@]}" -o /dev/null -w '%{http_code}' "$SITE/api/save")
-          test "$status" = 404
