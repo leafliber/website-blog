@@ -45,6 +45,7 @@ jobs:
           pnpm exec wrangler deploy --dry-run
 
       - name: Deploy to Cloudflare Workers
+        id: deploy
         if: vars.CLOUDFLARE_ACCOUNT_ID != ''
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
@@ -56,3 +57,16 @@ jobs:
       - name: Report build-only mode
         if: vars.CLOUDFLARE_ACCOUNT_ID == ''
         run: echo 'Static build verified. Automatic deployment is disabled. Run `pnpm run deploy` locally to publish.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check live site after deployment or on manual runs
+        if: steps.deploy.outcome == 'success' || github.event_name == 'workflow_dispatch'
+        env:
+          SITE: https://blog.leafiber.me
+        run: |
+          checks=(--silent --show-error --retry 4 --retry-all-errors --retry-delay 5 --max-time 15)
+          curl "${checks[@]}" --fail "$SITE/" -o "$RUNNER_TEMP/home.html"
+          grep -Fq "rel=\"canonical\" href=\"$SITE/\"" "$RUNNER_TEMP/home.html"
+          curl "${checks[@]}" --fail "$SITE/sitemap-index.xml" -o "$RUNNER_TEMP/sitemap.xml"
+          grep -Fq "<loc>$SITE/" "$RUNNER_TEMP/sitemap.xml"
+          status=$(curl "${checks[@]}" -o /dev/null -w '%{http_code}' "$SITE/api/save")
+          test "$status" = 404
