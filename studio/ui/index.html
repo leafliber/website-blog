@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex,nofollow">
+	<title>Leafiber · 写作台</title>
+	<link rel="icon" href="/leaf.svg">
+	<link rel="stylesheet" href="/studio.css">
+	<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div id="shell" data-mode="split">
+	<button type="button" id="shade" aria-label="关闭文章列表" tabindex="-1"></button>
+	<aside id="library" aria-label="文章管理">
+		<header class="brand">
+			<img src="/leaf.svg" alt="" width="32" height="32">
+			<strong>Leafiber</strong><span>写作台</span>
+			<button type="button" class="icon-btn phone" id="closeLibrary" title="关闭侧栏" data-icon="close"></button>
+		</header>
+		<div class="nav-block">
+			<button type="button" class="solid wide" id="new"><i data-icon="plus"></i>新建文章<kbd>⌥ N</kbd></button>
+			<label class="search"><i data-icon="search"></i><input type="search" id="search" aria-label="搜索文章" placeholder="搜索文章…" maxlength="90" autocomplete="off"><kbd>⌘ K</kbd></label>
+			<nav id="filters" aria-label="文章状态">
+				<button type="button" data-filter="all" aria-pressed="true"><i data-icon="files"></i>全部文章<span>0</span></button>
+				<button type="button" data-filter="draft"><i data-icon="draft"></i>草稿箱<span>0</span></button>
+				<button type="button" data-filter="ready"><i data-icon="checkFile"></i>正稿<span>0</span></button>
+			</nav>
+			<label class="category-filter" hidden><i data-icon="folder"></i><select id="categoryFilter" aria-label="筛选分类"></select><i data-icon="down"></i></label>
+		</div>
+		<div class="list-head">
+			<span id="listTitle">最近编辑</span>
+			<button type="button" id="refresh" class="icon-btn" title="刷新列表" data-icon="refresh"></button>
+			<button type="button" id="sort" class="icon-btn" title="切换排序" data-icon="sort"></button>
+		</div>
+		<div id="posts" aria-live="polite"></div>
+		<div class="nav-block bottom"><button type="button" data-filter="trash"><i data-icon="trash"></i>回收站<span>0</span></button></div>
+		<a class="profile" href="http://127.0.0.1:4321/" target="_blank" rel="noreferrer" title="打开本地博客">
+			<img src="/avatar.jpeg" alt="" width="34" height="34"><div><strong>Leafiber</strong><small>本地博客</small></div><i data-icon="external"></i>
+		</a>
+	</aside>
+
+	<main>
+		<header class="app-bar">
+			<div class="bar-start">
+				<img class="compact-leaf" src="/leaf.svg" alt="Leafiber" width="25" height="25">
+				<button type="button" id="toggleLibrary" class="icon-btn" data-icon="sidebar" title="切换文章列表"><span>文章</span></button>
+				<span class="divider"></span>
+				<button type="button" id="save" class="quiet" title="保存到本地 ⌘ S"><i data-icon="cloud"></i><span>自动保存</span></button>
+			</div>
+			<div class="modes" role="toolbar" aria-label="写作视图">
+				<button type="button" data-mode="edit" title="编辑"><i data-icon="pen"></i><span>编辑</span></button>
+				<button type="button" data-mode="split" title="分栏" aria-pressed="true"><i data-icon="split"></i><span>分栏</span></button>
+				<button type="button" data-mode="preview" title="预览"><i data-icon="eye"></i><span>预览</span></button>
+			</div>
+			<div class="bar-end">
+				<button type="button" id="settings" title="文章设置" class="quiet"><i data-icon="settings"></i><span>文章设置</span></button>
+				<button type="button" id="publish" class="solid"><i data-icon="send"></i>发布</button>
+				<button type="button" id="more" class="icon-btn" data-icon="more" title="更多操作" popovertarget="moreMenu"></button>
+				<div popover id="moreMenu" class="popup">
+					<button type="button" id="shortcuts"><i data-icon="keyboard"></i>键盘快捷键</button>
+					<button type="button" id="download"><i data-icon="download"></i>导出 Markdown</button>
+					<button type="button" id="remove" class="danger"><i data-icon="trash"></i>移到回收站</button>
+				</div>
+			</div>
+		</header>
+		<div id="notice" role="alert" hidden><span></span><button type="button" id="reloadPost">重新读取</button><button type="button" id="copyPost">另存为草稿</button></div>
+		<div id="panes">
+			<section id="editor" aria-label="Markdown 编辑器">
+				<div class="toolbar" id="format" role="toolbar" aria-label="格式">
+					<button type="button" popovertarget="headings" aria-label="标题级别" title="标题级别">H<i data-icon="down"></i></button>
+					<div id="headings" class="popup" popover>
+						<button type="button" data-format="h1">H1　一级标题</button>
+						<button type="button" data-format="h2">H2　二级标题</button>
+						<button type="button" data-format="h3">H3　三级标题</button>
+						<button type="button" data-format="text">正文</button>
+					</div>
+					<span class="divider"></span>
+					<button type="button" data-format="bold" title="加粗 ⌘ B" data-icon="bold"></button>
+					<button type="button" data-format="italic" title="斜体 ⌘ I" data-icon="italic"></button>
+					<button type="button" data-format="strike" title="删除线" data-icon="strike"></button>
+					<span class="divider"></span>
+					<button type="button" data-format="quote" title="引用" data-icon="quote"></button>
+					<button type="button" data-format="code" title="代码" data-icon="code"></button>
+					<button type="button" data-format="link" title="链接" data-icon="link"></button>
+					<button type="button" id="inlineImage" title="插入图片" data-icon="image"></button>
+					<span class="divider"></span>
+					<button type="button" data-format="bullet" title="无序列表" data-icon="list"></button>
+					<button type="button" data-format="number" title="有序列表" data-icon="numbers"></button>
+					<button type="button" data-format="task" title="任务列表" data-icon="task"></button>
+					<button type="button" data-format="rule" title="水平分隔线" data-icon="rule"></button>
+				</div>
+				<div id="paper">
+					<div class="article-start">
+						<button type="button" id="coverButton" class="quiet"><i data-icon="imagePlus"></i><span>添加封面</span></button>
+						<button type="button" id="state" title="切换草稿状态" class="badge">草稿</button>
+					</div>
+					<button type="button" id="coverFrame" title="更换封面" hidden><img id="coverImg" alt="文章封面"></button>
+					<textarea id="title" aria-label="文章标题" rows="1" maxlength="300" placeholder="输入文章标题"></textarea>
+					<div class="byline">
+						<button type="button" class="quiet" data-setting="date"><i data-icon="calendar"></i><span></span></button>
+						<button type="button" class="quiet" data-setting="category"><i data-icon="folder"></i><span>选择分类</span></button>
+						<button type="button" class="quiet" data-setting="tags"><i data-icon="tag"></i><span>添加标签</span></button>
+					</div>
+					<textarea id="body" aria-label="文章正文" spellcheck="false" placeholder="开始写作，支持 Markdown 语法…"></textarea>
+				</div>
+				<div id="drop" hidden><i data-icon="imagePlus"></i>松开以插入图片</div>
+			</section>
+			<section id="preview" aria-label="实时预览">
+				<div class="toolbar">
+					<span><i data-icon="eye"></i>实时预览</span>
+					<a id="sitePreview" target="_blank" rel="noreferrer" href="http://127.0.0.1:4321/" title="在 Astro 开发服务器查看"><span>博客预览</span><i data-icon="external"></i></a>
+				</div>
+				<div id="reading">
+					<div id="emptyPreview">
+						<img src="/notebook.svg" width="260" height="186" alt="">
+						<h2>开始你的创作</h2>
+						<p>在左侧写下内容，这里会实时展示排版效果</p>
+					</div>
+					<article hidden>
+						<img id="previewCover" alt="封面" hidden>
+						<h1 id="previewTitle">文章标题</h1>
+						<div id="previewMeta"></div>
+						<div id="rendered"></div>
+					</article>
+				</div>
+			</section>
+		</div>
+		<footer class="status-bar">
+			<span class="markdown"><i data-icon="markdown"></i>Markdown</span>
+			<span id="count">0 字</span><span id="duration">阅读约 0 分钟</span>
+			<span class="space"></span>
+			<label class="sync">同步滚动<input id="sync" type="checkbox" checked></label>
+			<button type="button" class="icon-btn" id="focusMode" title="专注模式" data-icon="expand"></button>
+		</footer>
+	</main>
+</div>
+<input type="file" id="images" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" multiple hidden>
+<input type="file" id="coverFile" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" hidden>
+
+<dialog id="options" class="drawer" aria-labelledby="optionsTitle">
+	<header><h2 id="optionsTitle">文章设置</h2><button type="button" data-close class="icon-btn" data-icon="close" title="关闭"></button></header>
+	<form id="optionsForm">
+		<div class="fields">
+			<label>发布日期<input type="date" id="date" required></label>
+			<label>文章网址<input type="text" id="slug" placeholder="留空时根据标题生成" maxlength="180" spellcheck="false"><small id="pathHint"></small></label>
+			<label>分类<input type="text" id="category" list="categories" maxlength="150" placeholder="选择或输入新分类"></label>
+			<datalist id="categories"></datalist>
+			<label>标签<input id="tags" placeholder="用逗号分隔多个标签" maxlength="1000"></label>
+			<label>摘要<textarea id="description" rows="4" maxlength="3000" placeholder="简短介绍这篇文章…"></textarea></label>
+			<label>文章封面<input type="text" id="image" placeholder="图片路径或 https://…" maxlength="2048"></label>
+			<div id="coverDrop"><button type="button" class="quiet" id="uploadCover"><i data-icon="imagePlus"></i>选择图片或拖到这里</button></div>
+			<small id="filePath"></small>
+		</div>
+		<footer><button type="button" class="outline" data-close>取消</button><button class="solid" type="submit">保存设置</button></footer>
+	</form>
+</dialog>
+<dialog id="prompt" aria-labelledby="promptTitle">
+	<header><h2 id="promptTitle">文章操作</h2><button type="button" data-close title="关闭" data-icon="close" class="icon-btn"></button></header>
+	<div id="promptContent"></div>
+	<footer id="actions"></footer>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

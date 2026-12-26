@@ -44,6 +44,7 @@ Firefly-Lite/
 cache/
 package/
 .obsidian/
+.leafiber/
 
 # vibe coding
 .codex*

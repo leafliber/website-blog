@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="210" viewBox="0 0 300 210" fill="none">
+  <title>摊开的笔记本和钢笔</title>
+  <defs>
+    <linearGradient id="page"><stop stop-color="#fffefa"/><stop offset=".77" stop-color="#fff"/><stop offset="1" stop-color="#eef3ea"/></linearGradient>
+    <linearGradient id="right"><stop stop-color="#e4ede5"/><stop offset=".15" stop-color="#fffef9"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <linearGradient id="plant" x2=".4" y2="1"><stop stop-color="#89c498"/><stop offset="1" stop-color="#43977d"/></linearGradient>
+    <linearGradient id="pen"><stop stop-color="#2d856f"/><stop offset=".6" stop-color="#1c6858"/><stop offset="1" stop-color="#155245"/></linearGradient>
+  </defs>
+  <path fill="#edf5ee" d="M45 147C23 130 29 94 54 84c29-12 17-52 65-61 38-7 64 33 98 33 49 0 69 47 43 79-30 36-28 51-83 51S83 183 45 147"/>
+  <ellipse cx="147" cy="173" rx="109" ry="10" fill="#dae9df"/>
+  <g fill="url(#plant)">
+    <path d="M78 151C66 118 32 122 22 103c-6 28 18 48 56 48"/>
+    <path d="M75 140C46 124 62 106 38 79c30 7 42 34 37 61"/>
+    <path d="M207 87c-21-27 5-40-7-68 26 11 26 45 7 68"/>
+    <path d="M207 91c12-42 45-35 59-54 0 35-23 51-59 54"/>
+    <path d="M219 113c21-35 39-15 60-26-9 25-40 35-60 26"/>
+  </g>
+  <g stroke="#fcffec" stroke-width="1.6" stroke-linecap="round">
+    <path d="M78 151q-27-14-43-31m40 20q-6-24-22-41M207 89q8-18 3-47m-3 49 40-29m-26 50q14-10 38-11"/>
+  </g>
+  <path d="M253 139q12-23 27-3c11 14-16 24-36 21m-195 0c-27 5-39-11-29-21" stroke="#7aaa93" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <g transform="rotate(-6,147,126)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M43 77q46-16 101 8 42-16 98-1l-3 88q-49-14-87 4-7 5-15 0-38-24-83-12z" fill="#277b65" stroke="#1d6453" stroke-width="2.5"/>
+    <path d="m48 76 9 84q45-9 87 14 47-20 92-6l2-85" fill="#edf1de" stroke="#83a78f" stroke-width="1.6"/>
+    <path d="M51 71q55-13 94 13l-1 85q-38-25-85-13Z" fill="url(#page)" stroke="#acc5b5" stroke-width="1.5"/>
+    <path d="M145 84q41-26 92-10l-4 89q-42-14-89 6Z" fill="url(#right)" stroke="#acc5b5" stroke-width="1.5"/>
+    <path d="M76 89q22-3 39 4" stroke="#74ac94" stroke-width="5"/>
+    <path d="M75 104q28-4 52 8m-51 4q27-4 51 8m-50 4q18-3 39 4m45-37q22-13 55-7m-55 19q22-13 55-7m-55 19q22-13 55-7m-55 19q22-13 45-8" stroke="#d3e2d8" stroke-width="3"/>
+    <path d="M111 154q7 1 13 5l-2 28-6-7-7 4z" fill="#eab568"/>
+  </g>
+  <g transform="translate(215,32) rotate(34)" stroke-linejoin="round">
+    <path d="M0 4h10v114l-7 23-7-23z" fill="#26584b" opacity=".1" transform="translate(6,3)"/>
+    <path d="M-6 23V6q0-6 8-6t8 6v17z" fill="#144c40"/>
+    <path d="M-6 20h16l-1 95-7 22-7-22z" fill="url(#pen)" stroke="#155245" stroke-width="1.5"/>
+    <path d="M-5 115h14l-7 22z" fill="#f7cf87"/>
+    <path d="M2 138v-15m-4-3h8" stroke="#225c4b" stroke-width="1.7"/>
+    <path d="M-6 20h16M-5 111H9" stroke="#edb356" stroke-width="4"/>
+    <path d="M-2 27v74" stroke="#95d2ac" stroke-linecap="round" stroke-width="2.1"/>
+    <path d="M4 7h9v32" stroke="#edb356" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path d="M72 29q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11m198 38q0 6 6 7-6 1-6 7-1-6-6-7 5-1 6-7" fill="#e8b65e"/>
+  <g fill="#67a788"><circle cx="115" cy="46" r="3.4"/><circle cx="41" cy="59" r="2.5"/><circle cx="242" cy="27" r="2.7"/><circle cx="34" cy="168" r="2.5"/></g>
+</svg>
