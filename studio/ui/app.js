@@ -578,7 +578,7 @@ $("#publish").onclick = run(async () => {
 				"p",
 				"确认后会将本文保存为正稿，提交并推送到 " +
 					plan.target +
-					"，触发站点部署。",
+					"。Cloudflare 会自动构建，成功后更新线上博客。",
 			),
 		);
 		const files = el("ul");

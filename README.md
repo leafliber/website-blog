@@ -17,7 +17,7 @@
 
 - 「本地转正稿」把 `draft` 改为 `false`，下次正式构建会收录文章。转回草稿或移到回收站也只影响本机。草稿标记只控制文章是否展示，提交到公开仓库的源码和配图仍可能被访问。
 - 确保本地 `main` 与 `origin/main` 同步。点击「发布」，核对目标和文件列表后确认「发布到 GitHub」。写作台使用本机 Git 身份与凭据，仅提交当前文章和它引用的本地配图并推送到 `origin/main`。其他站点配置或文章删除需要单独提交。
-- 推送后可在 [GitHub Actions](https://github.com/leafliber/website-blog/actions/workflows/deploy.yml) 查看构建结果。未配置自动部署时，按下方步骤在本地运行 `pnpm run deploy` 更新线上博客。
+- 推送成功后，Cloudflare Workers Builds 自动构建并更新 [线上博客](https://blog.leafiber.me/)。可以在 [GitHub 提交记录](https://github.com/leafliber/website-blog/commits/main/) 查看对应提交的检查状态。无需保持写作台开启或再执行部署命令。
 
 写作台代码位于 [studio](studio/)，不会进入静态站点。运行 `pnpm test:studio` 可在临时目录和本地 Git 仓库中测试读写与发布。
 
@@ -43,7 +43,7 @@
 
 ## 本地运行
 
-部署工作流使用 Node.js 24 和 `package.json` 锁定的 pnpm 12.23.0。从仓库根目录运行以下命令，然后打开终端打印的本地地址。
+建议使用 Node.js 24 和 `package.json` 锁定的 pnpm 12.23.0。从仓库根目录运行以下命令，然后打开终端打印的本地地址。
 
 ```sh
 npm install --global pnpm@12.23.0
@@ -62,10 +62,10 @@ pnpm preview
 
 Worker 名为 `leafiber-blog`。[wrangler.jsonc](wrangler.jsonc) 将 `dist/` 作为静态资源目录，绑定 `blog.leafiber.me`，关闭 `workers.dev` 和版本预览地址。自定义域名应与 [siteConfig.ts](src/config/siteConfig.ts) 的 `site_url` 一致。
 
-**本机部署** 先运行 `pnpm exec wrangler whoami` 确认账号，尚未登录时运行 `pnpm exec wrangler login`。核对 `git status` 后再执行 `pnpm run deploy`。该命令会重新构建并上传本机的完整站点，包含未提交的正稿和 `public/` 中的文件。只检查配置时可在构建后运行 `pnpm exec wrangler deploy --dry-run`。
+**自动部署** Cloudflare 在 `leafiber-blog` 的「设置 → 构建」中直接连接 GitHub 仓库 `leafliber/website-blog`。生产分支为 `main`，根目录为 `/`，构建命令为 `pnpm run build`，部署命令为 `npx wrangler deploy`。写作台发布和普通 Git 推送都会触发部署。凭据由 Cloudflare 管理，GitHub Actions 不需要 Cloudflare 密钥。
 
-**自动部署（可选）** 推送到 `main` 时，[部署工作流](.github/workflows/deploy.yml) 会构建并检查静态资源。要启用自动上线，在仓库的 Settings → Secrets and variables → Actions 下先添加专用密钥 `CLOUDFLARE_API_TOKEN`，再添加变量 `CLOUDFLARE_ACCOUNT_ID`。移除该变量后工作流只执行构建和检查。不要把本机登录凭据或部署密钥提交到仓库。
+**检查上线状态** 在 Cloudflare 的「Workers 和 Pages → leafiber-blog → 部署」中核对提交号和构建日志。也可以在 GitHub Actions 手动运行 [Verify live Leafiber site](https://github.com/leafliber/website-blog/actions/workflows/verify-site.yml)，检查 HTTPS 首页、站点地图和写作台接口的隔离情况。该检查不会重新发布站点。
 
-**公网验证** 自动部署后，工作流会通过 HTTPS 检查首页、站点地图和写作台接口的隔离情况。使用本机部署时，可以在 GitHub Actions 手动运行此工作流来验证已上线的站点。若 Cloudflare 要求自动请求通过人机验证，工作流会给出警告并跳过内容检查，此时需在浏览器中核对。
+**本机应急部署** 先运行 `pnpm exec wrangler whoami` 确认账号，尚未登录时运行 `pnpm exec wrangler login`。核对 `git status` 后再执行 `pnpm run deploy`。该命令会重新构建并上传本机的完整站点，包含未提交的正稿和 `public/` 中的文件。只检查配置时可在构建后运行 `pnpm exec wrangler deploy --dry-run`。
 
 更多主题选项见[配置索引](src/config/README.md)和 [Firefly 使用文档](https://docs-firefly.cuteleaf.cn/)。
